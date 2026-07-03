@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ko">
+	<head>
+		<meta charset="UTF-8" />
+		<meta
+			name="viewport"
+			content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+		/>
+		<meta
+			name="description"
+			content="Newjeans is Five Gomoku - 뉴진스 데뷔 기념 오목 이벤트"
+		/>
+		<title>Newjeans is Five Gomoku</title>
+		<link rel="stylesheet" href="css/style.css" />
+	</head>
+	<body>
+		<!-- <img
+			src="assets/images/newJeans.png"
+			alt=""
+			class="bg-watermark"
+			aria-hidden="true"
+		/> -->
+		<div id="app">
+			<!-- 타이틀 화면 -->
+			<section id="screen-title" class="screen active">
+				<div class="title-wrap">
+					<img
+						src="assets/images/logo.png"
+						alt="Newjeans is Five Gomoku"
+						class="title-logo"
+						width="320"
+						height="auto"
+					/>
+					<button
+						type="button"
+						id="btn-start"
+						class="img-btn"
+						aria-label="게임 시작"
+					>
+						<img
+							src="assets/images/btn-start.png"
+							alt="START"
+							width="240"
+							height="auto"
+						/>
+					</button>
+					<!-- <p class="hint">조작: PC 클릭 · 모바일 터치</p> -->
+				</div>
+			</section>
+
+			<!-- 게임 화면 -->
+			<section id="screen-game" class="screen">
+				<header class="game-header">
+					<div class="header-brand">
+						<img
+							src="assets/images/logo.png"
+							alt="Newjeans is Five Gomoku"
+							class="game-logo-mini"
+							width="280"
+							height="auto"
+						/>
+					</div>
+					<p id="turn-label" class="turn-label">당신(백돌) 차례</p>
+				</header>
+
+				<div class="board-shell">
+					<div class="board-frame">
+						<div
+							id="board"
+							class="board"
+							role="grid"
+							aria-label="15×15 오목판"
+						></div>
+					</div>
+				</div>
+			</section>
+
+			<!-- 승리 화면 -->
+			<section id="screen-win" class="screen">
+				<div class="result-wrap">
+					<img
+						src="assets/images/success.png"
+						alt="NewJeans is 5 SUCCESS"
+						class="result-img"
+						width="300"
+						height="auto"
+					/>
+					<button
+						type="button"
+						id="btn-restart-win"
+						class="img-btn"
+						aria-label="다시 시작"
+					>
+						<img
+							src="assets/images/btn-restart.png"
+							alt="RE:START"
+							width="240"
+							height="auto"
+						/>
+					</button>
+				</div>
+			</section>
+
+			<!-- 패배 화면 -->
+			<section id="screen-lose" class="screen">
+				<div class="result-wrap">
+					<div class="lose-card">
+						<p class="lose-title">GAME OVER</p>
+						<p class="lose-msg">흑돌 AI가 이겼어요.<br />다시 도전해 보세요!</p>
+					</div>
+					<button
+						type="button"
+						id="btn-restart-lose"
+						class="img-btn"
+						aria-label="다시 시작"
+					>
+						<img
+							src="assets/images/btn-restart.png"
+							alt="RE:START"
+							width="240"
+							height="auto"
+						/>
+					</button>
+				</div>
+			</section>
+		</div>
+
+		<audio id="bgm" loop preload="auto">
+			<source src="assets/audio/attention.mp3" type="audio/mpeg" />
+		</audio>
+
+		<script src="js/ai.js"></script>
+		<script src="js/game.js"></script>
+	</body>
+</html>
