@@ -7,6 +7,8 @@
 }
 
 :root {
+	--glass-border: rgba(255, 255, 255, 0.65);
+	--line: rgba(255, 255, 255, 0.9);
 	--text: #3a2a5c;
 	--shadow: 0 8px 32px rgba(120, 80, 160, 0.25);
 }
@@ -25,7 +27,7 @@ body {
 	touch-action: manipulation;
 }
 
-.bg-watermark {
+.bg-image {
 	position: fixed;
 	inset: 0;
 	width: 100%;
@@ -35,7 +37,6 @@ body {
 	pointer-events: none;
 	user-select: none;
 	z-index: 0;
-	opacity: 20%;
 }
 
 #app {
@@ -117,64 +118,21 @@ body {
 }
 
 #screen-game {
-	justify-content: flex-start;
-	padding: 2px 2px 4px;
+	justify-content: center;
+	padding: 12px;
 	gap: 0;
 }
 
-.game-header {
-	text-align: center;
-	flex-shrink: 0;
-	width: 100%;
-	padding: 0 4px;
-	margin-top: 50px;
-}
-
-.header-brand {
-	position: relative;
-	width: min(82vw, 280px);
-	margin: 0 auto;
-}
-
-.game-logo-mini {
-	display: block;
-	width: 100%;
-	height: auto;
-	margin: 0 auto;
-	filter: drop-shadow(0 2px 8px rgba(100, 60, 180, 0.15));
-}
-
-.turn-label {
-	margin-top: 20px;
-	font-size: 0.9rem;
-	font-weight: 600;
-	color: #5a3d8a;
-	min-height: 1.3em;
-}
-
-.turn-label.ai-thinking {
-	animation: pulse 1s ease infinite;
-}
-
 .board-shell {
-	flex: 1;
 	display: flex;
 	align-items: center;
 	justify-content: center;
 	width: 100%;
-	min-height: 0;
 	padding: 0;
-	margin-top: -80px;
 }
 
 .board-frame {
-	width: min(
-		100%,
-		calc(
-			100dvh - 110px - env(safe-area-inset-top, 0px) -
-				env(safe-area-inset-bottom, 0px)
-		)
-	);
+	width: min(96vw, 460px, calc(100dvh - 24px));
 	max-width: 100%;
 	aspect-ratio: 1;
 	position: relative;
@@ -328,23 +286,13 @@ body {
 
 @media (max-width: 480px) {
 	.board-frame {
-		width: min(
-			100%,
-			calc(
-				100dvh - 100px - env(safe-area-inset-top, 0px) -
-					env(safe-area-inset-bottom, 0px)
-			)
-		);
-	}
-
-	.header-brand {
-		width: min(78vw, 240px);
+		width: min(96vw, calc(100dvh - 24px));
 	}
 }
 
 @media (min-width: 481px) {
 	.board-frame {
-		width: min(440px, calc(100dvh - 80px));
+		width: min(460px, calc(100dvh - 24px));
 	}
 
 	#app {

@@ -8,7 +8,7 @@
   var EMPTY = 0;
   var BLACK = 1;
   var WHITE = 2;
-  var SIZE = 15;
+  var SIZE = 14;
   var CENTER = 7;
 
   var DIRS = [

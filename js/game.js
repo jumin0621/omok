@@ -30,10 +30,10 @@
 
   /* board.png 격자 영역 (이미지 대비 비율) */
   var GRID_INSET = {
-    top: 0.172,
-    right: 0.134,
-    bottom: 0.198,
-    left: 0.134,
+    top: 0.0423,
+    right: 0.0439,
+    bottom: 0.0518,
+    left: 0.0447,
   };
 
   var stoneDiameterCache = {};
@@ -80,7 +80,7 @@
     var w = boardEl.clientWidth;
     var gridW = w * (1 - GRID_INSET.left - GRID_INSET.right);
     var cell = gridW / (SIZE - 1);
-    var ratio = window.innerWidth <= 480 ? 0.86 : 0.94;
+    var ratio = window.innerWidth <= 480 ? 0.82 : 0.9;
     var stoneSize = cell * ratio;
     boardEl.style.setProperty("--stone-size", stoneSize + "px");
   }
@@ -149,6 +149,7 @@
   }
 
   function setTurnLabel(text, thinking) {
+    if (!turnLabel) return;
     turnLabel.textContent = text;
     turnLabel.classList.toggle("ai-thinking", !!thinking);
   }
