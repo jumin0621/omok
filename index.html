@@ -71,58 +71,49 @@
 							id="board"
 							class="board"
 							role="grid"
-							aria-label="15×15 오목판"
+							aria-label="14×14 오목판"
 						></div>
 					</div>
 				</div>
-			</section>
 
-			<!-- 승리 화면 -->
-			<section id="screen-win" class="screen">
-				<div class="result-wrap">
-					<img
-						src="assets/images/success.png"
-						alt="NewJeans is 5 SUCCESS"
-						class="result-img"
-						width="300"
-						height="auto"
-					/>
-					<button
-						type="button"
-						id="btn-restart-win"
-						class="img-btn"
-						aria-label="다시 시작"
-					>
-						<img
-							src="assets/images/btn-restart.png"
-							alt="RE:START"
-							width="240"
-							height="auto"
-						/>
-					</button>
-				</div>
-			</section>
-
-			<!-- 패배 화면 -->
-			<section id="screen-lose" class="screen">
-				<div class="result-wrap">
-					<div class="lose-card">
-						<p class="lose-title">GAME OVER</p>
-						<p class="lose-msg">흑돌 AI가 이겼어요.<br />다시 도전해 보세요!</p>
+				<!-- 결과 오버레이 (보드 위에 표시) -->
+				<div id="result-overlay" class="result-overlay" hidden>
+					<div class="result-overlay-inner">
+						<div id="result-win" class="result-panel" hidden>
+							<img
+								src="assets/images/success.png"
+								alt="NewJeans is 5 SUCCESS"
+								class="result-img"
+								width="300"
+								height="auto"
+							/>
+						</div>
+						<div id="result-lose" class="result-panel" hidden>
+							<div class="lose-card">
+								<p class="lose-title">GAME OVER</p>
+								<p class="lose-msg">흑돌 AI가 이겼어요.<br />다시 도전해 보세요!</p>
+							</div>
+						</div>
+						<div id="result-draw" class="result-panel" hidden>
+							<div class="lose-card">
+								<p class="lose-title">BOARD FULL</p>
+								<p class="lose-msg">바둑판이 가득 찼어요.<br />다시 시작해 보세요!</p>
+							</div>
+						</div>
+						<button
+							type="button"
+							id="btn-restart"
+							class="img-btn"
+							aria-label="다시 시작"
+						>
+							<img
+								src="assets/images/btn-restart.png"
+								alt="RE:START"
+								width="240"
+								height="auto"
+							/>
+						</button>
 					</div>
-					<button
-						type="button"
-						id="btn-restart-lose"
-						class="img-btn"
-						aria-label="다시 시작"
-					>
-						<img
-							src="assets/images/btn-restart.png"
-							alt="RE:START"
-							width="240"
-							height="auto"
-						/>
-					</button>
 				</div>
 			</section>
 		</div>

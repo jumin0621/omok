@@ -16,17 +16,20 @@
   var isGameOver = false;
   var isAiThinking = false;
   var lastMove = null;
+  var stoneCount = 0;
 
   var screens = {
     title: document.getElementById("screen-title"),
     game: document.getElementById("screen-game"),
-    win: document.getElementById("screen-win"),
-    lose: document.getElementById("screen-lose"),
   };
 
   var boardEl = document.getElementById("board");
   var turnLabel = document.getElementById("turn-label");
   var bgm = document.getElementById("bgm");
+  var resultOverlay = document.getElementById("result-overlay");
+  var resultWin = document.getElementById("result-win");
+  var resultLose = document.getElementById("result-lose");
+  var resultDraw = document.getElementById("result-draw");
 
   /* board.png 격자 영역 (이미지 대비 비율) */
   var GRID_INSET = {
@@ -53,6 +56,23 @@
     Object.keys(screens).forEach(function (key) {
       screens[key].classList.toggle("active", key === name);
     });
+  }
+
+  function hideResultOverlay() {
+    if (!resultOverlay) return;
+    resultOverlay.hidden = true;
+    if (resultWin) resultWin.hidden = true;
+    if (resultLose) resultLose.hidden = true;
+    if (resultDraw) resultDraw.hidden = true;
+  }
+
+  function showResultOverlay(type) {
+    if (!resultOverlay) return;
+    hideResultOverlay();
+    resultOverlay.hidden = false;
+    if (type === "win" && resultWin) resultWin.hidden = false;
+    if (type === "lose" && resultLose) resultLose.hidden = false;
+    if (type === "draw" && resultDraw) resultDraw.hidden = false;
   }
 
   function playBgm() {
@@ -192,11 +212,12 @@
     );
   }
 
-  function placeStone(r, c, color, animate) {
+  function placeStone(r, c, color) {
     if (board[r][c] !== EMPTY) return false;
 
     board[r][c] = color;
     lastMove = { row: r, col: c, color: color };
+    stoneCount++;
 
     var btn = getIntersectionBtn(r, c);
     if (!btn) return false;
@@ -280,6 +301,10 @@
     return false;
   }
 
+  function isBoardFull() {
+    return stoneCount >= SIZE * SIZE;
+  }
+
   function setBoardInteractive(enabled) {
     boardEl.querySelectorAll(".intersection").forEach(function (btn) {
       if (!btn.querySelector(".stone")) {
@@ -288,27 +313,31 @@
     });
   }
 
-  function endGame(winner) {
+  function endGame(result) {
     isGameOver = true;
+    isAiThinking = false;
     setBoardInteractive(false);
 
     setTimeout(function () {
-      if (winner === WHITE) {
-        showScreen("win");
-      } else {
-        showScreen("lose");
-      }
-    }, 600);
+      showResultOverlay(result);
+    }, 450);
   }
 
   function afterMove(r, c, color) {
     if (checkWin(r, c, color)) {
       if (color === WHITE) {
         setTurnLabel("5목! 승리!");
+        endGame("win");
       } else {
         setTurnLabel("AI 승리...");
+        endGame("lose");
       }
-      endGame(color);
+      return;
+    }
+
+    if (isBoardFull()) {
+      setTurnLabel("바둑판이 가득 찼어요");
+      endGame("draw");
       return;
     }
 
@@ -332,6 +361,13 @@
       if (isGameOver) return;
 
       var move = GomokuAI.getBestMove(board);
+      if (!move || board[move.row][move.col] !== EMPTY) {
+        if (isBoardFull()) {
+          endGame("draw");
+        }
+        return;
+      }
+
       placeStone(move.row, move.col, BLACK);
       afterMove(move.row, move.col, BLACK);
     }, 450 + Math.random() * 350);
@@ -358,15 +394,16 @@
     isGameOver = false;
     isAiThinking = false;
     lastMove = null;
+    stoneCount = 0;
 
+    hideResultOverlay();
     buildBoardDOM();
     showScreen("game");
 
-    /* 흑돌( AI ) 선공 */
-    isPlayerTurn = false;
-    setBoardInteractive(false);
-    setTurnLabel("흑돌 AI 선공...");
-    aiTurn();
+    /* 백돌(플레이어) 선공 */
+    isPlayerTurn = true;
+    setBoardInteractive(true);
+    setTurnLabel("당신(백돌) 차례");
   }
 
   function init() {
@@ -380,8 +417,7 @@
       resetGame();
     });
 
-    document.getElementById("btn-restart-win").addEventListener("click", resetGame);
-    document.getElementById("btn-restart-lose").addEventListener("click", resetGame);
+    document.getElementById("btn-restart").addEventListener("click", resetGame);
   }
 
   if (document.readyState === "loading") {
